@@ -2,7 +2,7 @@ Welcome to the NOMIS-Pipelines wiki!
 
 # 1. 16s Amplicon pipeline
 
-## 1.1 Import and denoising 
+## 1.1 Import
 
 To create a paired-end manifest based on a read folder:
 - https://github.com/Mass23/Stream-biofilms/blob/master/create_manifest.py
@@ -19,10 +19,35 @@ qiime tools import
 To visualise the raw fastq file (quality / number of sequences / length of sequences):
 ```
 qiime demux summarize
-   --i-data ID_raw.qza
-   --o-visualization ID_raw.qzv
+    --i-data ID_raw.qza
+    --o-visualization ID_raw.qzv
 ```
 
-## 1.2 Taxonomy
+# 1.2 Denoising (dada2)
+```
+qiime dada2 denoise-paired
+    --i-demultiplexed-seqs ID_raw.qza
+    --p-n-threads N_CORES
+    --p-trim-left-f 19
+    --p-trim-left-r 20
+    --p-trunc-q QUALITY_THRESHOLD(20)
+    --o-table ID_dada2_table.qza
+    --o-representative-sequences ID_dada2_seqs.qza
+    --o-denoising-stats ID_dada2_stats.qza
+```
 
-## 1.3 Phylogeny
+```
+qiime metadata tabulate
+    --m-input-file ID_dada2_stats.qza
+    --o-visualization ID_dada2_stats.qzv
+```
+
+```
+qiime feature-table tabulate-seqs
+    --i-data ID_dada2_seqs.qza
+    --o-visualization ID_dada2_seqs.qzv
+```
+
+## 1.3 Taxonomy
+
+## 1.4 Phylogeny
