@@ -23,7 +23,7 @@ qiime demux summarize
     --o-visualization ID_raw.qzv
 ```
 
-# 1.2 Denoising (dada2)
+## 1.2 Denoising (dada2)
 ```
 qiime dada2 denoise-paired
     --i-demultiplexed-seqs ID_raw.qza
