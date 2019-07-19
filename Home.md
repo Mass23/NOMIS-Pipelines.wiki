@@ -15,6 +15,12 @@ To import paired-end fastq files in Qiime2, based on the manifest file:
     --input-format PairedEndFastqManifestPhred33
 ```
 
+To visualise the raw fastq file (quality / number of sequences / length of sequences):
+```qiime demux summarize
+   --i-data ID_raw.qza
+   --o-visualization ID_raw.qzv
+```
+
 ## 1.2 Taxonomy
 
 ## 1.3 Phylogeny
