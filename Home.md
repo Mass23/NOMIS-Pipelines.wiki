@@ -31,6 +31,8 @@ qiime dada2 denoise-paired
     --p-trim-left-f 19
     --p-trim-left-r 20
     --p-trunc-q QUALITY_THRESHOLD(20)
+    --p-trunc-len-f 0
+    --p-trunc-len-r 0
     --o-table ID_dada2_table.qza
     --o-representative-sequences ID_dada2_seqs.qza
     --o-denoising-stats ID_dada2_stats.qza
