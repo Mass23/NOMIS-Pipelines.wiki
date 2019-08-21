@@ -53,3 +53,8 @@ qiime feature-table tabulate-seqs
 ## 1.3 Taxonomy
 
 ## 1.4 Phylogeny
+
+
+# 2. New Zealand
+
+qiime dada2 denoise-paired --i-demultiplexed-seqs NZ_raw.qza --p-trim-left-f 19 --p-trim-left-r 20 --p-trunc-q 20 --o-table NZ_dada2_table.qza --o-representative-sequences NZ_dada2_seqs.qza --o-denoising-stats NZ_dada2_stats.qza --p-trunc-len-f 250 --p-trunc-len-r 196 --p-n-threads 28
