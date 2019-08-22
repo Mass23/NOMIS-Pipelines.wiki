@@ -56,12 +56,6 @@ qiime feature-table summarize \
   --o-visualization table.qzv \
   --m-sample-metadata-file sample-metadata.tsv
 ```
-
-```
-qiime feature-table tabulate-seqs \
-  --i-data rep-seqs.qza \
-  --o-visualization rep-seqs.qzv
-```
 ## 1.3 Taxonomy
 
 ## 1.4 Phylogeny
