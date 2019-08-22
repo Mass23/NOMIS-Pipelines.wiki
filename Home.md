@@ -50,6 +50,18 @@ qiime feature-table tabulate-seqs
     --o-visualization ID_dada2_seqs.qzv
 ```
 
+```
+qiime feature-table summarize \
+  --i-table table.qza \
+  --o-visualization table.qzv \
+  --m-sample-metadata-file sample-metadata.tsv
+```
+
+```
+qiime feature-table tabulate-seqs \
+  --i-data rep-seqs.qza \
+  --o-visualization rep-seqs.qzv
+```
 ## 1.3 Taxonomy
 
 ## 1.4 Phylogeny
